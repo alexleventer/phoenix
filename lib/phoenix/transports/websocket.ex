@@ -108,16 +108,23 @@ defmodule Phoenix.Transports.WebSocket do
   # Resumable clients ask for a session that outlives the WebSocket. Only clients
   # with the V2 serializer can resume, as the session talks to them with V2 messages.
   defp resumable(%{"phx:resumable" => _, "vsn" => "2." <> _} = params, handler) do
-    if Code.ensure_loaded?(handler) and function_exported?(handler, :resumable_session?, 1) do
+    if supports_sessions?(handler) do
       if params["phx:resume"], do: :resume, else: :new
     end
   end
 
   defp resumable(_params, _handler), do: nil
 
+  # Whether the socket can be resumable, see Phoenix.Socket.resumable?/1.
+  @doc false
+  def supports_sessions?(handler) do
+    Code.ensure_loaded?(handler) and function_exported?(handler, :resumable_session?, 1)
+  end
+
   # Whether a new connection gets a session. Clients that resume don't get here, as
   # they have the token of a session we started.
-  defp resumable?(handler, handler_state) do
+  @doc false
+  def resumable?(handler, handler_state) do
     case handler.resumable_session?(handler_state) do
       resumable when is_boolean(resumable) ->
         resumable
