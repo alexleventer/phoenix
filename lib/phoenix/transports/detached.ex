@@ -122,6 +122,6 @@ defmodule Phoenix.Transports.Detached do
   defp check_resumable(:longpoll, _handler, _handler_state), do: :ok
 
   defp check_resumable(:websocket, handler, handler_state) do
-    if WebSocket.resumable?(handler, handler_state), do: :ok, else: {:error, :not_resumable}
+    if WebSocket.resumable?(handler, handler_state), do: :ok, else: {:error, :denied}
   end
 end

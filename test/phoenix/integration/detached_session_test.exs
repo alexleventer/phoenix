@@ -321,7 +321,7 @@ defmodule Phoenix.Integration.DetachedSessionTest do
 
   test "lets resumable?/1 decide for WebSockets" do
     assert {:ok, _session, _token} = Phoenix.Socket.start_detached(page_conn(), "/ws")
-    assert {:error, :not_resumable} = Phoenix.Socket.start_detached(page_conn(%{}), "/ws")
+    assert {:error, :denied} = Phoenix.Socket.start_detached(page_conn(%{}), "/ws")
 
     # long polling always resumes
     assert {:ok, _session, _token} =
