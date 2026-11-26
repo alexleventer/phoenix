@@ -27,6 +27,8 @@
     requires the new `c:Phoenix.Socket.resumable?/1` callback on the server. When
     the WebSocket fails or the heartbeat times out, the socket resumes its session
     over a new WebSocket, and both sides send the messages the other side missed.
+    With the `longPollFallbackMs` option, the socket continues the session with
+    long polling when it cannot resume it over a WebSocket in time.
     Sockets that implement `Phoenix.Socket.Transport` directly can use the new
     `c:Phoenix.Socket.Transport.resumable_session?/1` callback
   * The longpoll session token is now sent in a `x-phoenix-longpoll-token`

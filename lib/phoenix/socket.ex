@@ -64,7 +64,9 @@ defmodule Phoenix.Socket do
     * `:ref` - The latest ref sent by the client
     * `:pubsub_server` - The registered name of the socket's pubsub server
     * `:topic` - The string topic, for example `"room:123"`
-    * `:transport` - An identifier for the transport, used for logging
+    * `:transport` - An identifier for the transport the socket connected with, used
+      for logging. It does not change when the client resumes the socket over another
+      transport
     * `:transport_pid` - The pid of the socket's transport process
     * `:serializer` - The serializer for socket messages
 
@@ -287,6 +289,10 @@ defmodule Phoenix.Socket do
   `false`, or is not implemented, the client uses a regular WebSocket.
 
   Long polling does not invoke this callback, as its sockets are always resumable.
+
+  When the socket also enables `:longpoll`, clients with the `longPollFallbackMs` option
+  continue the socket with long polling when they cannot resume it over a WebSocket in
+  time. This requires the same `:crypto` options for both transports.
 
   See the `:window_ms` and `:crypto` options of the
   [websocket configuration](`Phoenix.Endpoint.socket/3#websocket-configuration`)

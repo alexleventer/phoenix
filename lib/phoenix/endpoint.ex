@@ -1119,6 +1119,7 @@ defmodule Phoenix.Endpoint do
       the socket in milliseconds (ms), times 1.5. The client must also acknowledge
       the messages it received within this time, which `phoenix.js` does once per
       second, so the window must be well above one second. Defaults to `10_000`.
+      A socket that continues with long polling uses the `:window_ms` of `:longpoll`.
       See `c:Phoenix.Socket.resumable?/1`.
 
     * `:crypto` - for resumable sockets, options for verifying and signing the resume
